@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Price Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link
+rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+
+    <main class="wrapper">
+
+        <header class="brand">
+            <svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+    <rect width="38" height="38" rx="10" fill="#059669"/>
+    <polyline points="7,28 16,18 22,22 31,10"
+        fill="none" stroke="#fff" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="27,10 31,10 31,14"
+        fill="none" stroke="#fff" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="brand-name">Land<span style="color: var(--accent);">IQ</span></span>
+
+            <!-- Dark mode toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                <span class="toggle-track">
+                    <span class="toggle-thumb">
+                        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </span>
+                </span>
+                <span class="toggle-label" id="toggleLabel">Dark</span>
+            </button>
+        </header>
+
+        <div class="card">
+
+            <!-- Card Header -->
+            <div class="card-header">
+                <p class="eyebrow">AI-Powered Valuation</p>
+                <h1 class="headline">Estimate Land Value<br><em>Instantly</em></h1>
+                <p class="subline">Enter your plot details below and get a market-calibrated price in seconds.</p>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body">
+
+                <div class="form-grid">
+
+                    <!-- District -->
+                    <div class="field">
+                        <label for="district" class="field-label">District</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </span>
+                            <select id="district" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    
+                    <!-- State -->
+                    <div class="field">
+                        <label for="state" class="field-label">State</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                                </svg>
+                            </span>
+                            <select id="state" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Land Type -->
+                    <div class="field">
+                        <label for="landType" class="field-label">Land Type</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </span>
+                            <select id="landType" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Area Type -->
+                    <div class="field">
+                        <label for="areaType" class="field-label">Area Type</label>
+                        <div class="input-wrap">
+                            <select id="areaType" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Zone Type -->
+                    <div class="field">
+                        <label for="zoneType" class="field-label">Zone Type</label>
+                        <div class="input-wrap">
+                            <select id="zoneType" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Flood Risk -->
+                    <div class="field">
+                        <label for="floodRisk" class="field-label">Flood Risk</label>
+                        <div class="input-wrap">
+                            <select id="floodRisk" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Road Connectivity -->
+                    <div class="field field--full">
+                        <label for="roadConnectivity" class="field-label">Road Connectivity</label>
+                        <div class="input-wrap">
+                            <select id="roadConnectivity" class="field-input select-input">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="fields-stack">
+
+                    <!-- Area -->
+                    <div class="field">
+                        <label for="area" class="field-label">Plot Area</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>
+                                </svg>
+                            </span>
+                            <input type="number" id="area" class="field-input" placeholder="e.g. 1200" min="0" />
+                            <span class="input-unit">sq ft</span>
+                        </div>
+                    </div>
+
+                    <div class="scores-grid">
+
+                        <!-- Development Index -->
+                        <div class="field">
+                            <label for="development" class="field-label">Development Index</label>
+                            <div class="input-wrap">
+                                <span class="input-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+                                    </svg>
+                                </span>
+                                <input type="number" id="development" class="field-input" placeholder="e.g. 7.5" min="0" max="10" step="0.1" />
+                                <span class="input-unit"></span>
+                                <p id="development-error" class="error-text"></p>
+                            </div>
+                            <p class="field-hint">Score 0–10 for infrastructure quality.</p>
+                        </div>
+
+                        <!-- Water Supply Score -->
+                        <div class="field">
+                            <label for="waterScore" class="field-label">Water Supply Score</label>
+                            <div class="input-wrap">
+                                <input type="number" id="waterScore" class="field-input" placeholder="0–10" min="0" max="10">
+                                <p id="water-error" class="error-text"></p>
+                            </div>
+                        </div>
+
+                        <!-- Electricity Score -->
+                        <div class="field">
+                            <label for="electricityScore" class="field-label">Electricity Score</label>
+                            <div class="input-wrap">
+                                <input type="number" id="electricityScore" class="field-input" placeholder="0–10" min="0" max="10">
+                                <p id="electricity-error" class="error-text"></p>
+                            </div>
+                        </div>
+                         <div class="field">
+
+    <label class="field-label">
+        Property Location
+    </label>
+
+    <div id="map"></div>
+
+                           </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Predict Button -->
+                <button class="btn-predict" onclick="predictPrice()">
+                    <span class="btn-label">Predict Price</span>
+                    <span class="btn-arrow">→</span>
+                    <span class="btn-loader" id="loader" hidden>
+                        <svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                            <path d="M12 2a10 10 0 0 1 10 10" />
+                        </svg>
+                    </span>
+                </button>
+
+            </div>
+
+            <div id="result" class="result" hidden>
+
+    <div class="result-label">
+        Estimated Market Value
+    </div>
+
+    <div class="result-amount" id="result-amount">
+        —
+    </div>
+
+    <div class="result-sub" id="result-sub">
+    </div>
+
+    <div id="confidence-badge" class="confidence-badge">
+        Property Quality: High
+    </div>
+    <div class="trend-section">
+
+    <h4>Market Trend</h4>
+
+    <canvas id="trendChart"></canvas>
+
+</div>
+
+    <div id="insights" class="insights">
+
+        <h4>Key Insights</h4>
+
+        <ul id="insights-list">
+
+        </ul>
+
+    </div>
+
+    <div class="result-note">
+    Based on your inputs. This is an AI-generated estimate.
+</div>
+<button
+    id="downloadReportBtn"
+    class="btn-report"
+    onclick="downloadReport()">
+
+    Download Report
+
+</button>
+
+</div>
+
+<div class="history-card">
+
+    <h3>Recent Predictions</h3>
+
+    <ul id="history-list">
+
+    </ul>
+
+</div>
+
+<footer class="footnote">
+            Powered by a regression model trained on regional land data.
+        </footer>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script src="script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const label = document.getElementById('toggleLabel');
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            label.textContent = isDark ? 'Dark' : 'Light';
+            localStorage.setItem('landiq-theme', isDark ? 'light' : 'dark');
+        }
+
+        // Restore saved theme
+        (function() {
+            const saved = localStorage.getItem('landiq-theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                const label = document.getElementById('toggleLabel');
+                if (label) label.textContent = 'Light';
+            }
+        })();
+    </script>
+    
+</body>
+
+</html>
